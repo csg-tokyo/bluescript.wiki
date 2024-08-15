@@ -12,54 +12,52 @@ To start using BlueScript, you'll need the following:
 
 ## Installation and Build
 
-1. Clone the Repository
+### Clone the Repository
 First, clone the BlueScript repository using Git:
 
 ```bash
 git clone git@github.com:csg-tokyo/bluescript.git
 ```
 
-2. Build and Start the BlueScript Server
+### Build and Start the BlueScript Server
 
-    1. Set up Docker and Docker Compose:
-        - Install Docker: [Docker installation guide](https://docs.docker.com/get-docker/)
-        - Install Docker Compose: [Docker Compose installation guide](https://docs.docker.com/compose/install/)
+1. Set up Docker and Docker Compose:
+    - Install Docker: [Docker installation guide](https://docs.docker.com/get-docker/)
+    - Install Docker Compose: [Docker Compose installation guide](https://docs.docker.com/compose/install/)
 
-    2. Start the BlueScript Local Server
-    ```
-    docker compose up -d
-    ```
+2. Start the BlueScript Local Server
+```
+docker compose up -d
+```
 
-    3. Verify that the server has started successfully
-        Open [Google Chrome browser](https://www.google.com/chrome/) and access [http://localhost:3000/](http://localhost:3000/).  
-        You can see BlueScript REPL page on the browser.
+3. Verify that the server has started successfully
+    Open [Google Chrome browser](https://www.google.com/chrome/) and access [http://localhost:3000/](http://localhost:3000/).  
+    You can see BlueScript REPL page on the browser.
 
-3. Build and Flash the BlueScript Runtime  
-To build and flash the runtime onto your ESP32 device:
+### Build and Flash the BlueScript Runtime  
 
-    1. Build the BlueScript runtime:
-    ```bash
-    cd ./microcontroller/port/esp32/
-    docker run --rm -v $PWD:/project -w /project -u $UID -e HOME=/tmp espressif/idf:release-v5.0 idf.py build
-    ```
+1. Build the BlueScript runtime:
+```bash
+cd ./microcontroller/port/esp32/
+docker run --rm -v $PWD:/project -w /project -u $UID -e HOME=/tmp espressif/idf:release-v5.0 idf.py build
+```
 
-    2. Install [esptool](https://docs.espressif.com/projects/esptool/en/latest/esp32/):
-    ```bash
-    pip install esptool
-    ```
+2. Install [esptool](https://docs.espressif.com/projects/esptool/en/latest/esp32/):
+```bash
+pip install esptool
+```
 
-    3. Connect your microcontroller to the computer via USB and check the serial port. 
-    Common serial port naming patterns:
-        * Windows: Ports start with `COM`.
-        * MacOS: Ports start with `/dev/tty`.
-        * Linux: Ports start with `/dev/cu`.
+3. Connect your microcontroller to the computer via USB and check the serial port.  
+Common serial port naming patterns:
+    * Windows: Ports start with `COM`.
+    * MacOS: Ports start with `/dev/tty`.
+    * Linux: Ports start with `/dev/cu`.
 
-    4. Flash the BlueScript runtime to the ESP32 device:
-
-    ```bash
-    cd ./build
-    esptool.py --chip esp32 -p $PORT -b 460800 --before=default_reset --after=hard_reset write_flash --flash_mode dio --flash_freq 40m --flash_size 4MB 0x1000 bootloader/bootloader.bin 0x10000 bluescript.bin 0x8000 partition_table/partition-table.bin
-    ```
+4. Flash the BlueScript runtime to the ESP32 device:
+```bash
+cd ./build
+esptool.py --chip esp32 -p $PORT -b 460800 --before=default_reset --after=hard_reset write_flash --flash_mode dio --flash_freq 40m --flash_size 4MB 0x1000 bootloader/bootloader.bin 0x10000 bluescript.bin 0x8000 partition_table/partition-table.bin
+```
 
 ## Writing Your First Program
 After setting up BlueScript, follow these steps to write and run a "Hello World" program:
