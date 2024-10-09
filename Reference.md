@@ -6,7 +6,7 @@ BlueScript is a scripting language that borrows heavily from TypeScript syntax. 
 
 BlueScript also diverges from TypeScript in some key semantics, particularly in its type system. Unlike TypeScript, BlueScript separates `integer` and `float` types, treating them as distinct.
 
-## Primitives
+## Primitive Types
 
 BlueScript provides six primitive types:
 
@@ -18,6 +18,13 @@ BlueScript provides six primitive types:
 - `any`
 
 The `undefined` type is not supported in BlueScript. Any attempt to use `undefined` will result in a syntax error.
+
+## Literals
+
+- `null`
+- `true`
+- `false`
+- Numbers such as 7 and -0.3
 
 ## Built-in Objects
 
