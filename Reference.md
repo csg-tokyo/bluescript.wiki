@@ -8,23 +8,27 @@ BlueScript also diverges from TypeScript in some key semantics, particularly in 
 
 ## Primitive Types
 
-BlueScript provides six primitive types:
+BlueScript provides six primitive types as well as object types:
 
-- `integer`
-- `float`
+- `integer` (32bit integer)
+- `number` (an alias of `integer`)
+- `float` (32bit floating-point number)
 - `string`
 - `boolean`
-- `null`
+- `null` and `undefined` (they are the same)
 - `any`
 
-The `undefined` type is not supported in BlueScript. Any attempt to use `undefined` will result in a syntax error.
+Any type of value can be implicitly converted into `any` type, and vice versa.
+Note that when an `integer` value is converted, it is represented as a 30bit integer.
+When a `float` value is converted, it is represented as a 30bit floating-point number,
+where only 6 bits are allocated for an exponent instead of 8 bits.
 
 ## Literals
 
-- `null`
-- `true`
-- `false`
-- Numbers such as 7 and -0.3
+- `null` and `undefined` (they are the same)
+- `true` (equivalent to 1)
+- `false` (equivalent to 0)
+- Numbers such as `7` and `-0.3`
 
 ## Built-in Objects
 
