@@ -19,16 +19,22 @@ BlueScript provides six primitive types as well as object types:
 - `any`
 
 Any type of value can be implicitly converted into `any` type, and vice versa.
-Note that when an `integer` value is converted, it is represented as a 30bit integer.
-When a `float` value is converted, it is represented as a 30bit floating-point number,
-where only 6 bits are allocated for an exponent instead of 8 bits.
+  - When an `integer` value is converted, the resulting value is represented as a 30bit integer.
+  - When a `float` value is converted, the resulting value is represented as a 30bit floating-point number,
+    where only 6 bits are allocated for an exponent instead of 8 bits.
+  - When a `boolean` value is converted into `any` type, the resulting value of `any` type is either 0 (false) or 1 (true).
+    Thus, it can be later converted into an `integer` value.
+    Similarly, a `any`-type value holding 0, 0.0, `null`, or `undefined` can be converted into a `boolean` value `false`.
+    The other `any`-type values can be converted into `true`.
 
 ## Literals
 
 - `null` and `undefined` (they are the same)
-- `true` (equivalent to 1)
-- `false` (equivalent to 0)
-- Numbers such as `7` and `-0.3`
+- `true`
+- `false`
+- Numbers such as `7` and `0.3`
+- Character strings such as `"text"`
+- Arrays
 
 ## Built-in Objects
 
