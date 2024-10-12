@@ -125,7 +125,7 @@ These operators take numerical operands and return a single numerical result.
 - `**` (Exponentiation)
 - `*` (Multiplication)
 - `/` (Division)
-- `%` (Modulus)
+- `%` (Modulus) The operands must be an `integer` or a `any`-type value holding an `integer` value.
 - `+` (Addition)
 - `-` (Subtraction)
 
@@ -178,7 +178,7 @@ BlueScript supports the following assignment operators:
 
 - `=`
 - `+=`, `-=`, `*=`, `/=` (Compound assignment operators)
-
+- `%=` The operands must be an `integer` or a `any`-type value holding an `integer` value.
 
 ## Statements and Declarations
 
