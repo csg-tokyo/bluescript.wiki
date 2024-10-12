@@ -50,7 +50,7 @@ let arr = [1, "Foo", 42];
 
 #### Type Annotations
 
-BlueScript supports both `Type[]` and `Array<Type>` syntax for type annotations.
+BlueScript allows representing array types by `Type[]` or `Array<Type>`.  Here, `Type` is a meta variable representing a type name.
 
 ```tsx
 let iarr: integer[] = [1, 2, 3];
