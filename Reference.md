@@ -111,8 +111,9 @@ BlueScript supports the following unary operators:
 
 - `+` (Unary plus, returns the value of its operand)
 - `-` (Unary negation, returns the negation of its operand)
-- `~` (Bitwise NOT)
+- `~` (Bitwise NOT) The operand must be an `integer` or an `any`-type value.
 - `!` (Logical NOT)
+- `typeof` (returns the *static* type name of its operand) Unlike JavaScript, it is not a dynamic type.
 
 ```tsx
 print(-3)  // -3
@@ -122,10 +123,10 @@ print(-3)  // -3
 
 These operators take numerical operands and return a single numerical result.
 
-- `**` (Exponentiation)
+- `**` (Exponentiation) The operands are converted into `double` values and `pow()` in C computes the result.
 - `*` (Multiplication)
 - `/` (Division)
-- `%` (Modulus) The operands must be an `integer` or a `any`-type value holding an `integer` value.
+- `%` (Modulus) The operands must be an `integer` or an `any`-type value holding an `integer` value.
 - `+` (Addition)
 - `-` (Subtraction)
 
@@ -153,7 +154,7 @@ Bitwise shift operators take integer operands and return a integer value.
 
 #### Binary Bitwise Operators
 
-Binary bitwise operators take integer operands and return a integer value.
+Binary bitwise operators take integer operands and return an integer value.
 
 - `&` (AND)
 - `|` (OR)
@@ -178,7 +179,7 @@ BlueScript supports the following assignment operators:
 
 - `=`
 - `+=`, `-=`, `*=`, `/=` (Compound assignment operators)
-- `%=` The operands must be an `integer` or a `any`-type value holding an `integer` value.
+- `%=` The operands must be an `integer` or an `any`-type value holding an `integer` value.
 
 ## Statements and Declarations
 
