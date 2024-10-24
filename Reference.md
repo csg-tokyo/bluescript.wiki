@@ -26,6 +26,9 @@ Any kind of value can be implicitly converted into `any` type, and vice versa.
     Thus, it can be later converted into an `integer` value.
     Similarly, an `any`-type value holding 0, 0.0, `null`, or `undefined` can be converted into a `boolean` value `false`.
     The other `any`-type values can be converted into `true`.
+  - For logical operations and the condition expressions of coditional/loop statements
+    such as `if` and `while`,
+    0, 0.0, `false`, `null`, and `undefined` are considered as false while other values are true.
 
 ## Literals
 
@@ -81,7 +84,7 @@ Currently, array methods such as `push`, `pop`, `map`, `filter`, etc., are not s
 
 #### Increment and Decrement Operators
 
-The increment and decrement operators work with numerical values and literals.
+The operands' types of the increment and decrement operators must be `integer`, `float`, or `any`.
 
 - **Postfix Increment/Decrement Operators**  
   The value is incremented or decremented by 1, and the original value is returned.
@@ -109,11 +112,12 @@ The increment and decrement operators work with numerical values and literals.
 
 BlueScript supports the following unary operators:
 
-- `+` (Unary plus, returns the value of its operand)
-- `-` (Unary negation, returns the negation of its operand)
-- `~` (Bitwise NOT) The operand must be an `integer` or an `any`-type value.
-- `!` (Logical NOT)
-- `typeof` (returns the *static* type name of its operand) Unlike JavaScript, it is not a dynamic type.
+- `+` (Unary plus, returns the value of its operand.
+       The operand's type must be `integer`, `float`, or `any`.)
+- `-` (Unary negation, returns the negation of its operand.
+       The operand's type must be `integer`, `float`, or `any`.)
+- `~` (Bitwise NOT. The operand's type must be `integer` or `any`.)
+- `!` (Logical NOT. The operand's type can be any kind of type.)
 
 ```tsx
 print(-3)  // -3
@@ -121,32 +125,41 @@ print(-3)  // -3
 
 #### Arithmetic Operators
 
-These operators take numerical operands and return a single numerical result.
+The operands' types must be `integer`, `float`, or `any`.
+If either the left operand or the right operand is `any`, the resulting type is `any`.
+If either left or right is `float`, the resulting type is `float`.  Otherwise, it is `integer`.
 
-- `**` (Exponentiation) The operands are converted into `double` values and `pow()` in C computes the result.
-- `*` (Multiplication)
-- `/` (Division)
-- `%` (Modulus) The operands must be an `integer` or an `any`-type value holding an `integer` value.
 - `+` (Addition)
 - `-` (Subtraction)
+- `*` (Multiplication)
+- `/` (Division)
+- `%` (Modulus) The operands must be an `integer` value or an `any`-type value holding an `integer` value.
+- `**` (Exponentiation) The operands are converted into `double` values, and `pow()` in C computes the result.
 
 #### Relational Operators
 
-Relational operators take numerical operands and return a boolean value.
+The operands' types must be `integer`, `float`, or `any`.  The resulting type is `boolean`.
 
 - `<` (Less than)
 - `>` (Greater than)
 - `<=` (Less than or equal to)
 - `>=` (Greater than or equal to)
 
+
 #### Equality Operators
 
-- `==` and `===` are used as equality operators. In BlueScript, they are identical in behavior, checking both value and type.
-- `!=` and `!==` are used as inequality operators, also identical in behavior, checking both value and type.
+- `==` and `===` are used as equality operators.
+   Their semantics is the same as the `===` operator in JavaScript.
+- `!=` and `!==` are used as inequality operators.
+   Their semantics is the same as the `!==` operator in JavaScript.
+
+If either the left operand or the right operand is a `boolean` type,
+the other operand must be also `boolean` type.
+
 
 #### Bitwise Shift Operators
 
-Bitwise shift operators take integer operands and return a integer value.
+The operands' types must be `integer`.  The type of the resulting value is `integer`.
 
 - `<<` (Left shift)
 - `>>` (Right shift)
@@ -154,7 +167,7 @@ Bitwise shift operators take integer operands and return a integer value.
 
 #### Binary Bitwise Operators
 
-Binary bitwise operators take integer operands and return an integer value.
+The operands' types must be `integer`.  The type of the resulting value is `integer`.
 
 - `&` (AND)
 - `|` (OR)
@@ -165,9 +178,17 @@ Binary bitwise operators take integer operands and return an integer value.
 - `&&` (Logical AND)
 - `||` (Logical OR)
 
+
+#### Type operators
+
+- `typeof` (returns the *static* type name of its operand. Unlike JavaScript, it is not a dynamic type name.)
+
+- `instanceof` (checks whether the left operand is an instance of the class given as the right operand or its subclass.  The right operand may be `string`.)
+
+
 #### Ternary Operator
 
-The ternary operator is used for conditional expressions:
+The ternary operator `? :` is used for conditional expressions:
 
 ```tsx
 let result = condition ? trueValue : falseValue;
@@ -178,8 +199,8 @@ let result = condition ? trueValue : falseValue;
 BlueScript supports the following assignment operators:
 
 - `=`
-- `+=`, `-=`, `*=`, `/=` (Compound assignment operators)
-- `%=` The operands must be an `integer` or an `any`-type value holding an `integer` value.
+- `+=`, `-=`, `*=`, `/=` (Compound assignment operators.  The operands' type must be `integer`, `float`, or `any`.)
+- `%=` (The operands' type must be `integer` or `any`.)
 
 ## Statements and Declarations
 
@@ -190,7 +211,7 @@ Variables in BlueScript are declared using `let` and `const`.
 ```tsx
 let x = 10;
 let y: float = 5.5;
-const t:boolean = true
+const t: boolean = true
 ```
 
 ### Loops
