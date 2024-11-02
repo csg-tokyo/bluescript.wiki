@@ -22,10 +22,6 @@ Any kind of value can be implicitly converted into `any` type, and vice versa.
   - When an `integer` value is converted, the resulting value is represented as a 30bit integer.
   - When a `float` value is converted, the resulting value is represented as a 30bit floating-point number,
     where only 6 bits are allocated for an exponent instead of 8 bits.
-  - When a `boolean` value is converted into `any` type, the resulting value of `any` type is either 0 (`false`) or 1 (`true`).
-    Thus, it can be later converted into an `integer` value.
-    Similarly, an `any`-type value holding 0, 0.0, `null`, or `undefined` can be converted into a `boolean` value `false`.
-    The other `any`-type values can be converted into `true`.
   - For logical operations and the condition expressions of coditional/loop statements
     such as `if` and `while`,
     0, 0.0, `false`, `null`, and `undefined` are considered as false while other values are true.
