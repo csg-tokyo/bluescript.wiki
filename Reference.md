@@ -183,7 +183,7 @@ The operands' types must be `integer`.  The type of the resulting value is `inte
 
 - `typeof` (returns the *static* type name of its operand. Unlike JavaScript, it is not a dynamic type name.)
 
-- `instanceof` (checks whether the left operand is an instance of the class given as the right operand or its subclass.  The right operand may be `string`.)
+- `instanceof` (checks whether the left operand is an instance of the class given as the right operand or its subclass.  The right operand may be `string`.  The type of the left operand must be a class type, `string`, or `any`.)
 
 
 #### Ternary Operator
