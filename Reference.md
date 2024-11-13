@@ -39,6 +39,12 @@ Any kind of value can be implicitly converted into `any` type, and vice versa.
 
 ### Array
 
+#### Array Objects
+
+BlueScript currently supports arrays of `integer`, `float`, `boolean`, `string`, class types, and `any`-type.
+Array types are invariant.  For example, `integer[]` is not a subtype of `any[]` or its super type.
+But array types can be converted into `any`-type, and vice versa.
+
 #### Array Literals
 
 Array literals are defined using square brackets, with elements separated by commas.
@@ -47,13 +53,23 @@ Array literals are defined using square brackets, with elements separated by com
 let arr = [1, "Foo", 42];
 ```
 
+#### Array Construction
+
+An array object is created by `new Array<T>(size, value)`.  Here, `T` is a meta variable representing a type name.
+`size` is the number of the array elements.  `value` is the initial value for the array elements.
+`T` can be `integer`, `float`, `boolean`, `string`, a class type, or `any`-type.
+
+```tsx
+let iarr = new Array<integer>(3, 0);
+```
+
 #### Type Annotations
 
-BlueScript allows representing array types by `Type[]` or `Array<Type>`.  Here, `Type` is a meta variable representing a type name.
+BlueScript allows representing array types by `Type[]`.  Here, `Type` is a meta variable representing a type name.
 
 ```tsx
 let iarr: integer[] = [1, 2, 3];
-let iarr2: Array<integer> = [1, 2, 4];
+let sarr: string[] = ['one', 'two', 'three'];
 ```
 
 #### Accessing Elements
@@ -69,10 +85,29 @@ Accessing an index out of bounds will result in a runtime error.
 
 ```tsx
 let arr = [1, 2, 3];
-arr[5]; // ** error: array index out of range: 5
+print(arr[5]); // ** error: array index out of range: 5
 ```
 
 Currently, array methods such as `push`, `pop`, `map`, `filter`, etc., are not supported in BlueScript.
+
+The `length` property represents the length of an array.
+
+```tsx
+let arr = [1, 2, 3];
+print(arr.length);    // 3
+```
+
+#### Byte arrays
+
+An `Uint8Array` object is also available.  Its elements are unsigned 8 bit integers.
+
+```tsx
+let arr = new Uint8Array(3, 0)    // create an array containing 3 elements.  Their initial values are 0.
+print(arr[1])      // 0
+arr[0] = 7
+print(arr[0])      // 7
+print(arr.length)  // 3
+```
 
 ## Expressions and Operators
 
