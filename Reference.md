@@ -41,9 +41,17 @@ Any kind of value can be implicitly converted into `any` type, and vice versa.
 
 #### Array Objects
 
-BlueScript currently supports arrays of `integer`, `float`, `boolean`, `string`, class types, and `any`-type.
+BlueScript currently supports arrays of `integer`, `float`, `boolean`, `string`, class types, 
+array types, and `any`-type.
+Their names are `T[]`, where `T` is an element type.
+
 Array types are invariant.  For example, `integer[]` is not a subtype of `any[]` or its super type.
-But array types can be converted into `any`-type, and vice versa.
+But array types can be implicitly converted into `any`-type, and vice versa.
+In other words, a reference to an array of `integer`, `any`, etc. is implicitly converted into an `any`-type value.
+An `any`-type value is also implicitly converted into a reference to an array
+if the `any`-type value points to an array object of that array type.
+Otherwise, a runtime error is thrown.
+
 
 #### Array Literals
 
@@ -53,24 +61,37 @@ Array literals are defined using square brackets, with elements separated by com
 let arr = [1, "Foo", 42];
 ```
 
+The type of an array literal is array of the most specifict super 
+type of the static types of all the elements.
+If there exists such a super type, the type of the array literal is
+array of `any`.
+
 #### Array Construction
 
 An array object is created by `new Array<T>(size, value)`.  Here, `T` is a meta variable representing a type name.
 `size` is the number of the array elements.  `value` is the initial value for the array elements.
-`T` can be `integer`, `float`, `boolean`, `string`, a class type, or `any`-type.
+`T` can be `integer`, `float`, `boolean`, `string`, an array type, a class type, or `any`-type.
 
 ```tsx
 let iarr = new Array<integer>(3, 0);
 ```
 
+When the element type is `integer`, `float`, `boolean`, or `any`,
+the second argument to the `Array` constructor can be omitted.
+The initial values are zero, `false`, or `undefined`.
+For example, `new Array<integer>(7)` is a valid expression, and it
+constructs an array including 7 elements.
+
 #### Type Annotations
 
-BlueScript allows representing array types by `Type[]`.  Here, `Type` is a meta variable representing a type name.
+Array types are represented by `Type[]`.  Here, `Type` is a meta variable representing the type name of array elements.
 
 ```tsx
 let iarr: integer[] = [1, 2, 3];
 let sarr: string[] = ['one', 'two', 'three'];
 ```
+
+Note that `Array` or `Array<integer>` is not a valid type name.
 
 #### Accessing Elements
 
@@ -97,6 +118,21 @@ let arr = [1, 2, 3];
 print(arr.length);    // 3
 ```
 
+If the type of `arr` is `any`-type, the type of `arr[i]` is `any`.
+`arr[i] = v` throws a runtime error 
+if `v` is not a value of the element type for the array
+that `arr` points to.
+For example,
+
+```tsx
+let arr: integer[] = [1, 2, 3];
+let arr2: any = arr;
+print(arr2.length)        // 3
+print(arr2[0])            // 1
+print(typeof arr2[0]);    // 'any'
+arr2[1] = 'five';         // runtime error
+```
+
 #### Byte arrays
 
 An `Uint8Array` object is also available.  Its elements are unsigned 8 bit integers.
@@ -108,6 +144,8 @@ arr[0] = 7
 print(arr[0])      // 7
 print(arr.length)  // 3
 ```
+
+Then second argumemnt to the constructor of `Uint8Array' cannot be omitted.
 
 ## Expressions and Operators
 
@@ -214,8 +252,11 @@ The operands' types must be `integer`.  The type of the resulting value is `inte
 
 - `typeof` (returns the *static* type name of its operand. Unlike JavaScript, it is not a dynamic type name.)
 
-- `instanceof` (checks whether the left operand is an instance of the class given as the right operand or its subclass.  The right operand may be `string`.  The type of the left operand must be a class type, `string`, or `any`.)
+- `instanceof` (checks whether the left operand is an instance of the class given as the right operand or its subclass.
+  The right operand may be `string` or `Array`.  The type of the left operand must be 
+  a class type, `string`, an array type, or `any`.)
 
+`obj instanceof Array` results in `true` when `obj` is an array object no matter what its element type is.
 
 #### Ternary Operator
 
@@ -237,7 +278,7 @@ BlueScript supports the following assignment operators:
 
 ### Variable Declarations
 
-Variables in BlueScript are declared using `let` and `const`.
+Variables in BlueScript are declared using `let` or `const`.
 
 ```tsx
 let x = 10;
@@ -333,10 +374,10 @@ class Rectangle {
 }
 
 ```
-Currently, Access modifiers are not supported in BlueScript.
+Currently, access modifiers are not supported in BlueScript.
 
 ### extends
-`extends` keyword is used to create child classes.
+`extends` keyword is used to create subclasses.
 
 ```tsx
 class Square extends Rectangle {
