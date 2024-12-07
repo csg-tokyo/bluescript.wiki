@@ -208,6 +208,7 @@ If either left or right is `float`, the resulting type is `float`.  Otherwise, i
 #### Relational Operators
 
 The operands' types must be `integer`, `float`, `string`, or `any`.  The resulting type is `boolean`.  Both operands share the same type or `any`-type.
+If a left or right operand is `any`-type, the value of the other operand is converted into an `any`-type value before comparison.
 
 - `<` (Less than)
 - `>` (Greater than)
