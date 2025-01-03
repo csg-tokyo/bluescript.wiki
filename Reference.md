@@ -427,8 +427,8 @@ The property must be initailized in the constructor.
 A property declaration (*currently*) must not be followed by `=` and its initial value.
 ```tsx
 class Rectangle {
-  height: float = 10.0;
-  width: float = 10.0;
+  height: float = 10.0;    // error
+  width: float = 10.0;     // error
 }
 ```
 This is valid in TypeScript, but it is *not* in BlueScript.
