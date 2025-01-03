@@ -8,6 +8,7 @@ While it currently supports only the ESP32 board, future updates will include su
 To start using BlueScript, you'll need the following:
 - **ESP32** board
     - Currently, only the **ESP32-WROOM-32** module is supported.
+    - **M5Stack** is a convenient package of the ESP32 module.
 - A computer running **Windows**, **Linux**, or **macOS**.
 - A **USB cable** (USB A / micro USB B) to connect your ESP32 to your computer.
 
