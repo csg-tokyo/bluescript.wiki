@@ -2,9 +2,18 @@
 
 ## Introduction
 
-BlueScript is a scripting language that borrows heavily from TypeScript syntax. However, not all TypeScript syntax is currently supported in BlueScript. Notable features that are not yet supported include exceptions, certain built-in objects, and async/await functionality.
+BlueScript is a scripting language for programming a microcontroller.
+It borrows its syntax from TypeScript
+and hence it is regarded as a small subset of TypeScript.
+But BlueScript also adopts several unique semantic differences from TypeScript.
 
-BlueScript also diverges from TypeScript in some key semantics, particularly in its type system. Unlike TypeScript, BlueScript separates `integer` and `float` types, treating them as distinct.
+BlueScript is a subset of TypeScript because, for example, it (*currently*) does not support exceptions, promises, async/await, or certain built-in objects.
+On the other hand, unlike TypeScript, BlueScript supports `integer` and `float` primitive types,
+and a BlueScript program is executed relying on static type information.
+When a variable is statically typed as `integer`,
+it always holds a native 32bit integer during runtime
+as the C/C++ language does.  It never holds another type of value, and thus no runtime type check is necessary.
+Furthermore, BlueScript supports simple gradual typing.
 
 ## Primitive Types
 
@@ -36,6 +45,10 @@ Any kind of value can be implicitly converted into `any` type, and vice versa.
 - Arrays
 
 ## Built-in Objects
+
+### String
+
+An object represents a character string.
 
 ### Array
 
@@ -146,6 +159,7 @@ print(arr.length)  // 3
 ```
 
 Then second argumemnt to the constructor of `Uint8Array' cannot be omitted.
+
 
 ## Expressions and Operators
 
@@ -287,6 +301,9 @@ let y: float = 5.5;
 const t: boolean = true
 ```
 
+Type annotations are optional.
+When they are ommitted, the variables' types are determined by type inference.
+
 ### Loops
 
 - **while loop**
@@ -298,6 +315,16 @@ const t: boolean = true
       i++;
   }
   ```
+
+- **do-while loop**
+
+```tsx
+  let i = 0;
+  do {
+      print(i);
+      i++;
+  } while (i < 10);
+```
 
 - **for loop**
 
@@ -337,34 +364,50 @@ const t: boolean = true
 ## Functions
 
 ### Declarations
-Functions are declared with `function` keyword.
+Functions are declared with the `function` keyword.
+Function declarations must be at the top level.
+They must not be declared inside a function body or an expression.
+
 ```tsx
-function add(a:integer, b:integer):integer {
+function add(a: integer, b: integer): integer {
   return a + b;
 }
 ```
-The function definition can be overwritten only if the function’s argument types and return type are the same.
 
+A function parameter without a type annotation is typed as `any`.
+A return type is optional.
+When it is omitted, it is determined by type inference.
+If type inference fails, the return type is either `any` or `void`.
+
+A function can be redefined, but a new definition must share the same parameter types and return type.
 
 ### Arrow Functions
 
+An arrow function is also available.  It can be created not only at the top level but also within a function body.
 ```tsx
 let add = (a: integer, b: integer): integer => a + b;
 ```
 
-Currently, closures are not supported in BlueScript.
+An arrow function creates a closure.
 
 ## Classes
 
+An object is created as an instance of class.
+The type of the object is its class name.
+An object can be implicitly converted into `any` type, and vice versa.
+
 ### Class declarations
-Classes in BlueScript are declared by using `class` keyword.
+A class must be defined by a class declaration.
+A class *expression* is not supported.
+Classes are declared by using `class` keyword.
+
 
 ```tsx
 class Rectangle {
-  height:float;
+  height: float;
   width: float;
 
-  constructor(height: float, width:float) {
+  constructor(height: float, width: float) {
     this.height = height;
     this.width = width;
   }
@@ -375,45 +418,117 @@ class Rectangle {
 }
 
 ```
-Currently, access modifiers are not supported in BlueScript.
+All class declarations, properties, and methods are `public`.
+No access modifiers such as `private` and `readonly` are (*currently*) not supported.
+
+A property may have a type annotation, but a type annotation is optional.
+The property must be initailized in the constructor.
+
+A property declaration (*currently*) must not be followed by `=` and its initial value.
+```tsx
+class Rectangle {
+  height: float = 10.0;
+  width: float = 10.0;
+}
+```
+This is valid in TypeScript, but it is *not* in BlueScript.
+`= 10.0` must be erased.
+
 
 ### extends
-`extends` keyword is used to create subclasses.
+
+A class can inherit from another class.
+`extends` keyword is used to specify a super class.
 
 ```tsx
 class Square extends Rectangle {
-  constructor(sideLength:float) {
+  constructor(sideLength: float) {
     super(sideLenght, sideLength);
   }
 }
 ```
 
+A constructor must first invokes the constructor of its super class.
+A subclass is a subtype of the type representing its super class.
+
 ### new
-`new` keyword is used to create class instance.
+`new` keyword is used to create a class instance.
 ```tsx
 let rect = new Rectangle(13, 15);
 ```
 
 ### Access properties and methods
-Properties and methods are accessed with dot notation.
+Properties and methods are accessed using the dot notation.
 ```tsx
-print(rect.height) // 13
+print(rect.height)     // 13
 print(rect.getArea()); // 195
 ```
 
-In the methods' definitions, the properties and methods are accessed with `this` keyword.
+`this` is a special variable that is available only in a method body
+and refers to its object.
+Unlike TypeScript, `this` is not available in a function body or at the top level.
+
 ```tsx
 class Rectangle {
   height:float;
   width: float;
 
-  constructor(height: float, width:float) {
+  constructor(height: float, width: float) {
     this.height = height;
     this.width = width;
   }
 
   getArea() {
     return this.height * this.width;
+  }
+}
+```
+
+## Nullable type
+
+A class type is not a super type or a subtype of `null` type.
+So, a variable of a class type may not be set to `null`.
+Only a variable of a nullable type may be set to `null`.
+
+A nullable type is constructed from a class type.
+Suppose that `T` is a class type name.
+Then, `T | null` and `T | undefined` are nullable types
+(Note that `null` and `undefiend` are identical in BlueScript).
+A variable of `T | null` may be set to either a `T` object or `null` (or `undefined`).
+
+```tsx
+let r: Rectangle | null = null
+r = new Rectangle(3.0, 4.0)
+```
+
+A nullable type is also constructed from the `string` type and array types.
+All the following types are valid nullable types.
+
+```tsx
+string | null
+integer[] | null
+string[] | null
+Uint8Array | null
+```
+
+However, `integer | null` or `float | null` is not a valid type.
+
+### Subtyping
+
+If type `T` is a subtype of `S`, then `T | null` is also a subtype of `S | null`.
+
+### Type guards
+
+BlueScript (*currently*) supports only a very simple type guard.
+If a local varialbe of type `T | null` is tested for null in the condition expression of a `if` statement, that variable is treated as a variable of type `T` in the *then* clause or the *else* clause.
+
+```tsx
+function area(r: Rectangle | null): float {
+  if (r == null)
+    return 0.0;
+  else {
+    // the static type of r is Rectangle.  Not Rectangle | null.
+    return r.getArea();
   }
 }
 ```
