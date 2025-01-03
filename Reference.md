@@ -460,7 +460,7 @@ let rect = new Rectangle(13, 15);
 ### Access properties and methods
 Properties and methods are accessed using the dot notation.
 ```tsx
-print(rect.height)     // 13
+print(rect.height);    // 13
 print(rect.getArea()); // 195
 ```
 
@@ -470,8 +470,8 @@ Unlike TypeScript, `this` is not available in a function body or at the top leve
 
 ```tsx
 class Rectangle {
-  height:float;
-  width: float;
+  height: float;
+  width:  float;
 
   constructor(height: float, width: float) {
     this.height = height;
