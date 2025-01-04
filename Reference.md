@@ -484,6 +484,12 @@ class Rectangle {
 }
 ```
 
+When a property's type is `integer` or `float`,
+an object may hold only a 30bit value as the property's value.
+If a class has a property of object type,
+an `integer` or `float` property of its subclass holds a 30bit value.
+Otherwise, it holds a 32bit value.
+
 ## Nullable type
 
 A class type is not a super type or a subtype of `null` type.
