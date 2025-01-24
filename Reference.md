@@ -161,8 +161,21 @@ print(arr[0])      // 7
 print(arr.length)  // 3
 ```
 
-Then second argumemnt to the constructor of `Uint8Array' cannot be omitted.
+The second argumemnt to the constructor of `Uint8Array` cannot be omitted.
 
+### `Vector` class
+
+A `Vector` object is a fixed-length of array.  Its element type is `any`.
+
+```tsx
+let arr = new Vector(3, undefined)  // create an array containing 3 elements.  Their initial value is undefined.
+print(arr[1])      // undefined
+arr[0] = 7
+print(arr[0])      // 7
+print(arr.length)  // 3
+```
+
+A `Vector` object is accessible by the `[]` operator as an array of type `integer[]` is.
 
 ## Expressions and Operators
 
