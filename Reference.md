@@ -165,7 +165,7 @@ The second argumemnt to the constructor of `Uint8Array` cannot be omitted.
 
 ### `Vector` class
 
-A `Vector` object is a fixed-length of array.  Its element type is `any`.
+A `Vector` object is a fixed-length array.  Its element type is `any`.
 
 ```tsx
 let arr = new Vector(3, undefined)  // create an array containing 3 elements.  Their initial value is undefined.
