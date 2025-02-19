@@ -125,8 +125,6 @@ let arr = [1, 2, 3];
 print(arr[5]); // ** error: array index out of range: 5
 ```
 
-Currently, array methods such as `push`, `pop`, `map`, `filter`, etc., are not supported in BlueScript.
-
 The `length` property represents the length of an array.
 
 ```tsx
@@ -149,9 +147,13 @@ print(typeof arr2[0]);    // 'any'
 arr2[1] = 'five';         // runtime error
 ```
 
+Arrays of `integer`, `float`, `boolean`, and `string`
+are fixed-length arrays.
+Currently, array methods such as `push`, `pop`, `map`, `filter`, etc., are not supported in BlueScript.
+
 #### Byte arrays
 
-An `Uint8Array` object is also available.  Its elements are unsigned 8 bit integers.
+An `Uint8Array` object is also available.  Its elements are unsigned 8 bit integers, and its length is fixed.
 
 ```tsx
 let arr = new Uint8Array(3, 0)    // create an array containing 3 elements.  Their initial values are 0.
@@ -211,12 +213,25 @@ The operands' types of the increment and decrement operators must be `integer`, 
 
 BlueScript supports the following unary operators:
 
-- `+` (Unary plus, returns the value of its operand.
-       The operand's type must be `integer`, `float`, or `any`.)
-- `-` (Unary negation, returns the negation of its operand.
-       The operand's type must be `integer`, `float`, or `any`.)
-- `~` (Bitwise NOT. The operand's type must be `integer` or `any`.)
-- `!` (Logical NOT. The operand's type can be any kind of type.)
+- `+` (Unary plus)
+
+  It returns the value of its operand.
+  The operand's type must be `integer`, `float`, or `any`.
+
+- `-` (Unary negation)
+
+  It returns the negation of its operand.
+  The operand's type must be `integer`, `float`, or `any`.
+
+- `~` (Bitwise NOT)
+
+  The operand's type must be `integer` or `any`.
+
+- `!` (Logical NOT)
+
+  The operand's type can be any kind of type.
+
+The following example shows the use of the unary negation.
 
 ```tsx
 print(-3)  // -3
@@ -232,8 +247,13 @@ If either left or right is `float`, the resulting type is `float`.  Otherwise, i
 - `-` (Subtraction)
 - `*` (Multiplication)
 - `/` (Division)
-- `%` (Modulus) The operands must be an `integer` value or an `any`-type value holding an `integer` value.
-- `**` (Exponentiation) The operands are converted into `double` values, and `pow()` in C computes the result.
+- `%` (Modulus)
+
+  The operands must be an `integer` value or an `any`-type value holding an `integer` value.
+
+- `**` (Exponentiation)
+
+  The operands are converted into `double` values, and `pow()` in C computes the result.
 
 #### Relational Operators
 
@@ -281,11 +301,15 @@ The operands' types must be `integer`.  The type of the resulting value is `inte
 
 #### Type operators
 
-- `typeof` (returns the *static* type name of its operand. Unlike JavaScript, it is not a dynamic type name.)
+- `typeof`
 
-- `instanceof` (checks whether the left operand is an instance of the class given as the right operand or its subclass.
+  It returns the *static* type name of its operand. Unlike JavaScript, it is not a dynamic type name.
+
+- `instanceof`
+
+  It checks whether the left operand is an instance of the class given as the right operand or its subclass.
   The right operand may be `string` or `Array`.  The type of the left operand must be 
-  a class type, `string`, an array type, or `any`.)
+  a class type, `string`, an array type, or `any`.
 
 `obj instanceof Array` results in `true` when `obj` is an array object no matter what its element type is.
 
@@ -302,8 +326,13 @@ let result = condition ? trueValue : falseValue;
 BlueScript supports the following assignment operators:
 
 - `=`
-- `+=`, `-=`, `*=`, `/=` (Compound assignment operators.  The operands' type must be `integer`, `float`, or `any`.)
-- `%=` (The operands' type must be `integer` or `any`.)
+- `+=`, `-=`, `*=`, `/=`
+
+  Compound assignment operators.  The operands' type must be `integer`, `float`, or `any`.
+
+- `%=`
+
+  The operands' type must be `integer` or `any`.
 
 ## Statements and Declarations
 
@@ -334,13 +363,13 @@ When they are ommitted, the variables' types are determined by type inference.
 
 - **do-while loop**
 
-```tsx
+  ```tsx
   let i = 0;
   do {
       print(i);
       i++;
   } while (i < 10);
-```
+  ```
 
 - **for loop**
 
@@ -405,6 +434,18 @@ let add = (a: integer, b: integer): integer => a + b;
 ```
 
 An arrow function creates a closure.
+
+An arrow function can be implicitly converted into
+an `any`-type value, and vice versa.
+When an `any`-type value is a function, it is callable.
+
+```tsx
+let add = (a: integer, b: integer): integer => a + b;
+let f: any = add;
+print(f(3, 20));    // call on any
+let f2: (a: integer, b: integer) => integer = f
+print(f2(30, 7))
+```
 
 ## Classes
 
