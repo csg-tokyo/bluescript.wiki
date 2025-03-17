@@ -676,5 +676,4 @@ be treated as valid type names when the contents of `./types.ts` are as follows.
 ```tsx
 export type integer = number
 export type float = number
-export class Array {}
 ```
