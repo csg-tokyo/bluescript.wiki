@@ -51,9 +51,55 @@ An object must be created by the `new` operator as an instance of a class.
 
 ### String
 
-An object represents a character string.
+A `string` object represents a character string.  It is created from a string literal.
+
+#### Operators
+
+A `string` object can be concatenated using the `+` and `+=` operators.
+If one operand of `+` is a `string` object, the other operand
+can be of any type: `string`, `integer`, `float`, `boolean`, `undefined`,
+`null`, or `any`.
+If the other operand is not a `string`, it is converted into a `string` object
+before concatenation.
+Similarly, if the left operand of `+=` is a `string` object,
+the right operand can be of any type.
+
+This is also true when `any` is the type of one operand of `+` or the left operand of `+=` but its value is a `string` object.
+For example,
+
+```tsx
+let s: any = ' January '
+let s2 = 1 + s            // '1 January '
+s += 31                   // ' January 31'
+```
+
+Although the type of `s` is `any`, `1 + s` and `s += 31` are string concatenation.  `1` and `31` are integers, but they are converted
+into `string` objects `'1'` and `'31'` before concatenation.
+
+#### Properties and methods
+
+The read-only property `length` of `string` objects represent the length of
+the character strings.
+
+A `string` object accepts the following methods.
+
+- `startsWith(prefix: string): boolean`
+
+  returns `true` when the string starts with `prefix`.
+
+- `endsWith(suffix: string): boolean`
+
+  returns `true` when the string ends with `suffix`.
+
+- `substring(start: integer, end: integer): string`
+
+  returns the part of the string from the start index up to and
+  excluding the end index.
 
 ### Array
+
+An array object contains a collection of multiple items, which
+are identified by an integer index.
 
 #### Array Objects
 
@@ -279,7 +325,7 @@ the other operand must be also `boolean` type.
 
 #### Bitwise Shift Operators
 
-The operands' types must be `integer`.  The type of the resulting value is `integer`.
+The operands' types must be `integer`.  It may not be `any`-type.  The type of the resulting value is `integer`.
 
 - `<<` (Left shift)
 - `>>` (Right shift)
@@ -287,7 +333,7 @@ The operands' types must be `integer`.  The type of the resulting value is `inte
 
 #### Binary Bitwise Operators
 
-The operands' types must be `integer`.  The type of the resulting value is `integer`.
+The operands' types must be `integer`.  It may not be `any`-type.  The type of the resulting value is `integer`.
 
 - `&` (AND)
 - `|` (OR)
@@ -587,7 +633,9 @@ If type `T` is a subtype of `S`, then `T | null` is also a subtype of `S | null`
 ### Type guards
 
 BlueScript (*currently*) supports only a very simple type guard.
-If a local varialbe of type `T | null` is tested for null in the condition expression of a `if` statement, that variable is treated as a variable of type `T` in the *then* clause or the *else* clause.
+If a local varialbe of type `T | null` is tested for null in the condition expression
+of a `if` statement, that variable is treated
+as a variable of type `T` in the *then* clause or the *else* clause.
 
 ```tsx
 function area(r: Rectangle | null): float {
@@ -598,4 +646,35 @@ function area(r: Rectangle | null): float {
     return r.getArea();
   }
 }
+```
+
+## Import declaration
+
+An `import` declaration imports variables, functions, and classes
+from another source file.
+It allows only the named import using the following syntax.
+
+```tsx
+import { abs, max } from './math.bs'
+```
+
+This imports functions `abs` and `max` declared in the source file
+`./math.bs`.
+These functions must be declared with the `export` modifier.
+
+Furthermore, the `import type` declaration is a valid syntax in BlueScript,
+but this declaration is ignored.
+
+```tsx
+import type { integer, float } from './types.ts'
+```
+
+This declaration is useful when using a TypeScript editor for  editing a BlueScript program.
+The builtin types `integer` and `float` will
+be treated as valid type names when the contents of `./types.ts` are as follows.
+
+```tsx
+export type integer = number
+export type float = number
+export class Array {}
 ```
