@@ -648,6 +648,8 @@ function area(r: Rectangle | null): float {
 }
 ```
 
+The expressions for testing must be either _value_ `== null` or _value_ `!= null`.
+
 ## Import declaration
 
 An `import` declaration imports variables, functions, and classes
