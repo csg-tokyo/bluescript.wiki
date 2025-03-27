@@ -648,7 +648,7 @@ function area(r: Rectangle | null): float {
 }
 ```
 
-The expressions for testing must be either `<variable> == null` or `<variable> != null`.
+The expressions for testing must be either _&lt;variable&gt;_ `== null` or _&lt;variable&gt;_ `!= null`.
 
 ## Import declaration
 
