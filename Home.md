@@ -41,6 +41,10 @@ docker compose up -d
 >    ```
 >    docker exec -it bluescript_server npm run shell
 >    ```
+>    If you want to run a BlueScript program in `foo.bs`,
+>    ```
+>    docker exec -it bluescript_server npm run shell foo.bs
+>    ```
 
 ### Build and Flash the BlueScript Runtime  
 
