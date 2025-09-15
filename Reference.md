@@ -686,7 +686,7 @@ The code written in the C language can be embedded in a BlueScript program.
 The string literal surrounded with backquotes following `code` is directly embedded
 in the C program after transpilation.
 
-```
+```tsx
 code`#include <math.h>`
 
 function sqrt(x: float): float {
