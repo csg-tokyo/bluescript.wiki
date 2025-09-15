@@ -704,3 +704,11 @@ For example above, `${x}` adn `${r}` refer to the BlueScript variable `x` and `r
 The embedded C code calls the function `sqrt` in the standard C library and assigns the retrun value
 to the BlueScript variable `r`.
 The argument passed to `sqrt` is the value of the BlueScript variable `x`.
+
+To suppress an error message by a TypeScript editor, declare this function:
+
+```tsx
+function code(strings: any, ... keys: any[]) {}
+```
+
+BlueScript ignores this function declaration.
