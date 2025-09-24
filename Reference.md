@@ -597,6 +597,19 @@ and a constructor.
 It refers to their object.
 Unlike TypeScript, `this` is not available in a function body or at the top level.
 
+## Enum type
+
+Enum types are used to define a set of named integer constants.
+
+An enum type is a subtype of integer.  All enum members must be explicitly assigned integer literals. 
+They cannot be assigned string literals.
+
+```tsx
+enum Color { Red = -1, Green = 0, Blue = 1 }
+```
+
+Enum declarations must be at top-level.  They may not be contained in a function body.
+
 ## Nullable type
 
 A class type is not a super type or a subtype of `null` type.
