@@ -602,6 +602,8 @@ Unlike TypeScript, `this` is not available in a function body or at the top leve
 Enum types are used to define a set of named integer constants.
 All enum members must be explicitly assigned integer literals. 
 They cannot be assigned string literals.
+Enum members are not implicitly initialized with auto-incremented
+values.  Their values must be explicitly given.
 
 ```tsx
 enum Color { Red = -1, Green = 0, Blue = 1 }
