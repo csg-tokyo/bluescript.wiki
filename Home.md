@@ -67,29 +67,22 @@ Commit and push to `main` (or to the branch you will tag from).
 
 ---
 
-## Step 2 — Tag and create the GitHub Release
+## Step 2 — Create the GitHub Release (and tag)
 
-1. Create an annotated tag on the release commit:
+Create the tag on the Releases page — do not create it from the CLI.
 
-   ```bash
-   git checkout main
-   git pull
-   git tag -a v2.1.0-alpha.1 -m "v2.1.0-alpha.1"
-   git push origin v2.1.0-alpha.1
-   ```
-
-   For a stable release, use e.g. `v2.1.0`.
-
+1. Confirm the release commit is on `main` (or the target branch) and has been pushed.
 2. Open **GitHub → Releases → Draft a new release**.
-3. Choose the tag you just pushed.
-4. Set the title (usually the same as the tag).
-5. Write release notes.
-6. **Critical:**
+3. Under **Choose a tag**, type the new tag (e.g. `v2.1.0-alpha.1` or `v2.1.0`) and select **Create new tag** on publish.
+4. Under **Target**, select the branch or commit that contains the version bumps from Step 1 (usually `main`).
+5. Set the title (usually the same as the tag).
+6. Write release notes.
+7. **Critical:**
    - Pre-release → check **Set as a pre-release**
    - Stable → leave it unchecked (and do not mark as latest pre-release)
-7. Click **Publish release**.
+8. Click **Publish release**.
 
-Publishing the release starts both workflows.
+Publishing the release creates the tag and starts both workflows.
 
 ---
 
